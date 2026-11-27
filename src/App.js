@@ -1,24 +1,59 @@
-import logo from './logo.svg';
+import { ProductList } from './components/ProductList';
+import { ProductCard } from './components/ProductCard';
 import './App.css';
 
 function App() {
+  const products = [
+  {
+  imageSrc: "images/iphone.png",
+  title: "iPhone 15 Pro",
+  specification: [
+    "A17 Pro chip with 6-core GPU",
+    "3x or 5x Telephoto camera",
+    "Up to 29 hours video playback",
+  ],
+  price: 999,
+},
+
+ {
+      imageSrc: "images/airpods.png",
+      title: "AirPods Pro 2",
+      specification: [
+        "Noise Cancellation",
+        "Dust, sweat, and water resistant",
+        "Up to 6 hours of listening",
+      ],
+      price: 249,
+    },
+
+    {
+      imageSrc: "images/apple-watch.png",
+      title: "Apple Watch 9",
+      specification: [
+        "45mm or 41mm case size",
+        "Always-On Retina display",
+        "Up to 18 hours normal use",
+      ],
+      price: 399,
+    },
+
+
+
+  ];
+
+   function handleClick(product){
+    alert(`you clicked on ${product.title} which costs $${product.price}`);
+
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+     <div className="App">
+      <ProductList>
+    <ProductCard width="96px" height="96px" background='darkolivegreen' product={products[0]} onClick={handleClick}/>
+     <ProductCard width="64px" height="64px" product={products[1]} onClick={handleClick}/>
+      <ProductCard width="128px" height="128px" background='peru' product={products[2]} onClick={handleClick}/>
+    </ProductList>
+  </div>
   );
 }
 
