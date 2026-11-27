@@ -41,7 +41,7 @@ function App() {
 
   ];
 
-   function handleClick(product){
+   function handlePurchase(product){
     alert(`you clicked on ${product.title} which costs $${product.price}`);
 
   }
@@ -49,9 +49,7 @@ function App() {
   return (
      <div className="App">
       <ProductList>
-    <ProductCard width="96px" height="96px" background='darkolivegreen' product={products[0]} onClick={handleClick}/>
-     <ProductCard width="64px" height="64px" product={products[1]} onClick={handleClick}/>
-      <ProductCard width="128px" height="128px" background='peru' product={products[2]} onClick={handleClick}/>
+        {products.map(product=> <ProductCard  product={product} onPurchase={handlePurchase}/>)}
     </ProductList>
   </div>
   );

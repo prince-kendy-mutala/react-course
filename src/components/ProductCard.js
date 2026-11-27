@@ -1,10 +1,10 @@
 export function ProductCard({product,
    background = "slategray",
-   onClick,
-   ...restProps
+   onPurchase, 
+   
   
 }) {
- 
+   
   
   return(
     <article 
@@ -23,7 +23,8 @@ export function ProductCard({product,
       <img
         src= {product.imageSrc}
         alt={product.title}
-        {...restProps}
+        width={128}
+        height={128}
       />
       <p>Specification:</p>
       <ul 
@@ -32,11 +33,11 @@ export function ProductCard({product,
         padding: 0
 
       }}>
-        <li>{product.specification[0]}</li>
-        <li>{product.specification[1]}</li>
-        <li>{product.specification[2]}</li>
+
+        {product.specification.map((spec) => (<li>{spec}</li>))}
+       
       </ul>
-      <button onClick={()=> onClick(product)}>Buy (from ${product.price})</button>
+      <button onClick={()=>onPurchase(product)}>Buy (from ${product.price})</button>
     </article>
   );
 }
